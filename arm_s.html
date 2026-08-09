@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АРМ Сюрвейера</title>
+<style>
+/* ═══ DESIGN TOKENS — from X5 QPass spec ═══ */
+:root{
+  /* backgrounds */
+  --bg:#1A1A1A;
+  --sidebar-bg:#111111;
+  --card:#242424;
+  --card-hover:#2A2A2A;
+  --row-sel:#2E2E2E;
+  --input-bg:#2C2C2C;
+  --input-border:#555555;
+  --badge-bg:#3A3A3A;
+  --sidebar-active:#2A2A2A;
+  --modal-bg:#1E1E1E;
+  --modal-field:#2A2A2A;
+  --pag-active:#444444;
+  --tab-active-bg:#333333;
+  --divider:#2A2A2A;
+  /* text */
+  --white:#FFFFFF;
+  --title:#FFFFFF;
+  --cell:#E0E0E0;
+  --thead:#888888;
+  --sub:#777777;
+  --sidebar-text:#AAAAAA;
+  --sidebar-text-active:#FFFFFF;
+  --badge-text:#D0D0D0;
+  --tab-inactive:#888888;
+  --label:#888888;
+  --field-val:#E0E0E0;
+  /* accent — only for statuses */
+  --green:#4CAF50;
+  --orange:#F0932B;
+  --red:#E05252;
+  --gray-status:#7A7A82;
+  /* radii */
+  --r:8px;
+  --r-lg:12px;
+  --r-pill:20px;
+  --r-sidebar:10px;
+  /* font */
+  --font:'Inter','Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--cell);font-family:var(--font);-webkit-font-smoothing:antialiased}
+button{font-family:var(--font);cursor:pointer}
+input,textarea{font-family:var(--font)}
+
+/* ── ROLE BAR (top) ── */
+.rolebar{
+  height:44px;background:var(--sidebar-bg);border-bottom:1px solid var(--divider);
+  display:flex;align-items:center;padding:0 24px;gap:4px;
+  position:sticky;top:0;z-index:20;
+}
+.role-btn{
+  padding:6px 16px;border-radius:var(--r);border:none;
+  background:transparent;color:var(--tab-inactive);
+  font-size:13px;font-weight:500;
+}
+.role-btn.active{background:var(--tab-active-bg);color:var(--white)}
+.role-btn:hover:not(.active){color:var(--cell)}
+
+/* ── SIDEBAR ── */
+.layout{display:flex;min-height:calc(100vh - 44px)}
+.sidebar{
+  width:232px;background:var(--sidebar-bg);border-right:1px solid var(--divider);
+  display:flex;flex-direction:column;flex-shrink:0;
+  position:sticky;top:44px;height:calc(100vh - 44px);
+}
+.logo-area{padding:20px 16px 16px;border-bottom:1px solid var(--divider);display:flex;align-items:center;gap:10px}
+.logo-icon{
+  width:40px;height:40px;border-radius:var(--r);background:var(--card);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;color:var(--white);letter-spacing:-0.5px;
+}
+.nav{flex:1;padding:10px 8px;overflow-y:auto}
+.nav-item{
+  padding:12px 16px;border-radius:var(--r-sidebar);margin-bottom:2px;
+  color:var(--sidebar-text);font-size:14px;font-weight:500;
+  cursor:pointer;height:48px;display:flex;align-items:center;
+}
+.nav-item.active{background:var(--sidebar-active);color:var(--sidebar-text-active)}
+.nav-item:hover:not(.active){background:#1E1E1E;color:var(--cell)}
+.logout{
+  padding:16px 16px;border-top:1px solid var(--divider);
+  font-size:14px;color:var(--sub);font-weight:500;cursor:pointer;
+}
+.logout:hover{color:var(--sidebar-text)}
+
+.content{flex:1;padding:36px 40px;overflow-y:auto;max-width:1400px}
+
+/* ── PAGE HEADER ── */
+.page-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+h2.title{font-size:23px;font-weight:600;color:var(--title);letter-spacing:-.3px}
+.subtitle{font-size:13px;color:var(--sub);font-weight:400;margin:-18px 0 22px}
+
+/* ── BUTTONS ── */
+.btn{
+  padding:10px 20px;border-radius:var(--r);font-size:14px;font-weight:500;
+  border:1px solid var(--input-border);background:transparent;color:var(--white);
+}
+.btn:hover{background:var(--card-hover);border-color:#777}
+.btn-primary{background:var(--white);color:#111;border:1px solid var(--white)}
+.btn-primary:hover{background:#F0F0F0;border-color:#F0F0F0}
+.btn-sm{padding:7px 14px;font-size:13px}
+.btn-danger{color:var(--red);border-color:var(--input-border)}
+.btn-danger:hover{border-color:var(--red)}
+
+/* ── FILTERS ── */
+.filters{display:flex;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.filter{
+  display:flex;align-items:center;gap:8px;
+  background:var(--input-bg);border:1px solid var(--input-border);
+  border-radius:var(--r);padding:0 16px;height:40px;
+  font-size:14px;color:var(--sidebar-text);font-weight:400;
+}
+.filter.search{min-width:220px}
+.filter .caret{font-size:9px;color:var(--sub)}
+
+/* ── TAGS / BADGES ── */
+.tag{
+  display:inline-block;padding:5px 14px;border-radius:var(--r-pill);
+  background:var(--badge-bg);font-size:13px;font-weight:400;color:var(--badge-text);
+}
+
+/* ── STATUS ── */
+.st{display:inline-flex;align-items:center;font-size:13px;font-weight:400}
+.dot{width:8px;height:8px;border-radius:50%;margin-right:8px;flex-shrink:0}
+
+/* ── TABLE ── */
+.table{background:var(--card);border-radius:var(--r-lg);overflow:hidden}
+.thead,.trow{display:grid;align-items:center}
+.thead{padding:14px 20px;border-bottom:1px solid var(--divider)}
+.thead div{font-size:13px;color:var(--thead);font-weight:400}
+.trow{padding:0 20px;min-height:64px;border-bottom:1px solid var(--divider)}
+.trow:last-child{border-bottom:none}
+.trow:hover{background:var(--card-hover)}
+.trow>div{padding:14px 0}
+.cell{font-size:14px;color:var(--cell);font-weight:400}
+.cell-id{font-size:14px;color:var(--white);font-weight:600}
+.cell-sub{font-size:12px;color:var(--sub);margin-top:3px;font-weight:400}
+.cell-muted{color:var(--sub)}
+
+/* ── PAGINATION ── */
+.pag{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:13px;color:var(--sub);font-weight:400}
+.pag-nums{display:flex;gap:4px}
+.pag-num{
+  width:28px;height:28px;border-radius:var(--r);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:500;color:var(--sub);
+}
+.pag-num.active{background:var(--pag-active);color:var(--white)}
+
+/* ── CARD BLOCKS ── */
+.card{background:var(--card);border-radius:var(--r-lg)}
+.card-pad{padding:28px}
+.card-title{font-size:18px;font-weight:600;color:var(--white);margin-bottom:22px}
+
+/* ── FORMS ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:12px;color:var(--label);font-weight:400;margin-bottom:7px}
+.field input,.field textarea,.field .fake-select{
+  width:100%;padding:11px 14px;border-radius:var(--r);
+  background:var(--input-bg);border:1px solid var(--input-border);
+  color:var(--field-val);font-size:14px;font-weight:400;outline:none;
+}
+.field input::placeholder,.field textarea::placeholder{color:var(--sub)}
+.field textarea{min-height:82px;resize:none}
+.field .fake-select{display:flex;justify-content:space-between;align-items:center;color:var(--sub);cursor:pointer}
+
+/* ── DOC UPLOAD ── */
+.doc-upload{
+  padding:16px;border-radius:var(--r);border:1px dashed var(--input-border);
+  background:var(--input-bg);display:flex;align-items:center;gap:12px;
+  margin-bottom:12px;cursor:pointer;
+}
+.doc-upload:hover{border-color:var(--sidebar-text)}
+.doc-plus{font-size:18px;color:var(--sub);font-weight:300}
+.doc-label{font-size:13px;color:var(--sidebar-text);font-weight:400;flex:1}
+.doc-hint{font-size:12px;color:var(--sub);font-weight:400}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
+
+/* ── GROUP CARD ── */
+.group-head{padding:18px 22px;border-bottom:1px solid var(--divider);display:flex;justify-content:space-between;align-items:center}
+.g-title{font-size:17px;font-weight:600;color:var(--white)}
+.g-sub{font-size:13px;color:var(--sub);margin-top:3px;font-weight:400}
+
+/* ── STATS ── */
+.stats{display:flex;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.stat{background:var(--card);border-radius:var(--r-lg);padding:22px 24px;flex:1 1 180px}
+.s-label{font-size:13px;color:var(--thead);font-weight:400;margin-bottom:8px}
+.s-value{font-size:30px;font-weight:600;color:var(--white)}
+
+/* ── PROGRESS ── */
+.prog-row{margin-bottom:16px}
+.prog-top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.p-name{color:var(--cell);font-weight:500}
+.p-val{color:var(--sub);font-weight:400}
+.prog-bar{height:4px;background:var(--modal-bg);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px}
+
+/* ── TENDER CARD ── */
+.tender-card{background:var(--card);border-radius:var(--r-lg);margin-bottom:16px;overflow:hidden}
+.tender-top{padding:20px 22px;border-bottom:1px solid var(--divider);display:flex;justify-content:space-between;align-items:flex-start}
+.tender-name{font-size:17px;font-weight:600;color:var(--white)}
+.tender-meta{font-size:13px;color:var(--sub);font-weight:400;margin-top:5px}
+.tender-desc{padding:16px 22px;font-size:14px;color:var(--sidebar-text);line-height:1.6;font-weight:400}
+.tender-bid{padding:14px 22px;border-top:1px solid var(--divider);display:flex;align-items:center;gap:12px}
+.bid-input{
+  padding:10px 14px;border-radius:var(--r);background:var(--input-bg);
+  border:1px solid var(--input-border);font-size:14px;color:var(--sub);width:170px;
+}
+.bid-label{font-size:13px;color:var(--sub);font-weight:500}
+.bid-row{display:grid;grid-template-columns:1fr 170px 100px 130px;padding:14px 22px;align-items:center;border-bottom:1px solid var(--divider)}
+.bid-row:last-child{border-bottom:none}
+.bid-sk{font-size:15px;font-weight:600;color:var(--white)}
+.bid-price{font-size:15px;font-weight:600;color:var(--white)}
+.bid-date{font-size:13px;color:var(--sub)}
+
+/* ── POS BLOCK (surveyor act) ── */
+.pos-block{background:var(--modal-field);border-radius:var(--r-lg);padding:24px;margin-bottom:16px}
+.pos-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.pos-name{font-size:15px;font-weight:600;color:var(--white)}
+.pos-del{font-size:13px;color:var(--red);font-weight:500;cursor:pointer}
+
+/* ── DROPZONE ── */
+.dropzone{border:1px dashed var(--input-border);border-radius:var(--r-lg);padding:36px 20px;text-align:center;cursor:pointer}
+.dropzone:hover{border-color:var(--sidebar-text)}
+.dz-plus{font-size:22px;color:var(--sub);font-weight:300;margin-bottom:8px}
+.dz-main{font-size:14px;color:var(--sidebar-text);font-weight:400}
+.dz-hint{font-size:12px;color:var(--sub);margin-top:5px}
+
+/* ── TAB PILLS ── */
+.tabs{display:flex;gap:4px;margin-bottom:0}
+.tab{padding:7px 16px;border-radius:var(--r);font-size:14px;font-weight:500;background:transparent;border:none;color:var(--tab-inactive)}
+.tab.active{background:var(--tab-active-bg);color:var(--white)}
+</style>
+</head>
+<body>
+
+<div class="rolebar" id="rolebar"></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo-area"><div class="logo-icon">X5</div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="logout">Выход</div>
+  </aside>
+  <main class="content" id="content"></main>
+</div>
+
+<script>
+const ROLES=[
+  {id:'supplier',label:'Поставщик'},
+  {id:'dept',label:'Отдел самовывоза'},
+  {id:'sk',label:'Представитель СК'},
+  {id:'surveyor',label:'Сюрвейер'},
+];
+const MENUS={
+  supplier:[{id:'form',label:'Новая заявка'},{id:'status',label:'Мои заявки'},{id:'profile',label:'Профиль'},{id:'help',label:'Инструкция'}],
+  dept:[{id:'apps',label:'Заявки поставщиков'},{id:'tenders',label:'Тендеры'},{id:'orders',label:'Заказы на осмотр'},{id:'reports',label:'Отчётность'},{id:'profile',label:'Профиль'},{id:'help',label:'Инструкция'}],
+  sk:[{id:'tenders',label:'Тендеры'},{id:'platforms',label:'Назначенные площадки'},{id:'profile',label:'Профиль'},{id:'help',label:'Инструкция'}],
+  surveyor:[{id:'orders',label:'Заказы на осмотр'},{id:'act',label:'Акт осмотра'},{id:'profile',label:'Профиль'},{id:'help',label:'Инструкция'}],
+};
+const DEF={supplier:'form',dept:'apps',sk:'tenders',surveyor:'orders'};
+const STC={green:'var(--green)',orange:'var(--orange)',red:'var(--red)',gray:'var(--gray-status)'};
+let S={role:'supplier',screen:'form'};
+
+function st(l,c){return `<span class="st"><span class="dot" style="background:${c}"></span><span style="color:${c}">${l}</span></span>`;}
+function flt(a){return `<div class="filters"><div class="filter search">Поиск</div>${a.map(f=>`<div class="filter">${f}<span class="caret">▼</span></div>`).join('')}</div>`;}
+function pg(s,t){return `<div class="pag"><span>${s}/${t}</span><div class="pag-nums"><span class="pag-num active">1</span><span class="pag-num">2</span></div></div>`;}
+function du(l){return `<div class="doc-upload"><span class="doc-plus">+</span><span class="doc-label">${l}</span><span class="doc-hint">PDF, JPG, PNG до 10 МБ</span></div>`;}
+function fi(l,p,v,area){
+  if(area)return `<div class="field"><label>${l}</label><textarea placeholder="${p||''}">${v||''}</textarea></div>`;
+  return `<div class="field"><label>${l}</label><input value="${v||''}" placeholder="${p||''}"></div>`;
+}
+function sel(l,p){return `<div class="field"><label>${l}</label><div class="fake-select">${p||'Выбрать'}<span class="caret" style="font-size:10px">▼</span></div></div>`;}
+
+const SC={
+
+/* ════ SUPPLIER ════ */
+'supplier:form':()=>`
+<div class="page-head"><h2 class="title">Заявка на статус производителя</h2></div>
+<div style="max-width:860px">
+  <div class="card card-pad" style="margin-bottom:20px">
+    <div class="card-title">Сведения об организации</div>
+    <div class="grid2">
+      ${fi('Полное наименование организации','ООО «...» / ИП ...')}
+      ${fi('ИНН','10 или 12 цифр')}
+      ${fi('ОГРН / ОГРНИП','13 или 15 цифр')}
+      ${fi('КПП','9 цифр')}
+      ${fi('Юридический адрес','Индекс, регион, город, улица, дом')}
+      ${fi('Адрес производственной площадки','Фактический адрес производства')}
+      ${fi('Контактное лицо (ФИО)','Иванов Иван Иванович')}
+      ${fi('Должность контактного лица','Директор / Менеджер')}
+      ${fi('Телефон','+7 (___) ___-__-__')}
+      ${fi('E-mail','email@company.ru')}
+    </div>
+    ${fi('Перечень продукции (ассортимент)','Укажите виды продукции: томаты, огурцы, бананы и т.д.','',true)}
+    ${fi('Описание производственных мощностей','Площадь, оборудование, объём выпуска в тоннах/мес, условия хранения...','',true)}
+  </div>
+  <div class="card card-pad" style="margin-bottom:20px">
+    <div class="card-title">Документы</div>
+    ${du('Выписка из ЕГРЮЛ / ЕГРИП (не старше 30 дней)')}
+    ${du('Декларация о соответствии ТР ТС 021/2011 (безопасность пищевой продукции)')}
+    ${du('Декларация о соответствии ТР ТС 022/2011 (маркировка)')}
+    ${du('Декларация о соответствии ТР ТС 005/2011 (упаковка)')}
+    ${du('Фитосанитарный сертификат (продукция растительного происхождения)')}
+    ${du('Карантинный сертификат (при необходимости)')}
+    ${du('Документ на производственное помещение (аренда / собственность)')}
+    ${du('Фотографии производственных и складских помещений')}
+  </div>
+  <div class="form-actions"><button class="btn">Сохранить черновик</button><button class="btn btn-primary">Отправить заявку</button></div>
+</div>`,
+
+'supplier:status':()=>{
+  const a=[
+    {id:'ЗП-0024',d:'01.08.2026',s:['На рассмотрении',STC.orange],c:''},
+    {id:'ЗП-0019',d:'15.07.2026',s:['Возвращена',STC.red],c:'Отсутствует декларация ТР ТС 021/2011. Фотографии помещений низкого качества — просьба загрузить заново.'},
+    {id:'ЗП-0011',d:'28.06.2026',s:['Одобрена',STC.green],c:''},
+  ];
+  return `<div class="page-head"><h2 class="title">Мои заявки</h2><button class="btn btn-primary">+ Новая заявка</button></div>
+  <div class="table">
+    <div class="thead" style="grid-template-columns:100px 120px 170px 1fr"><div>№</div><div>Дата</div><div>Статус</div><div>Комментарий отдела самовывоза</div></div>
+    ${a.map(x=>`<div class="trow" style="grid-template-columns:100px 120px 170px 1fr"><div class="cell-id">${x.id}</div><div class="cell">${x.d}</div><div>${st(x.s[0],x.s[1])}</div><div class="cell cell-muted">${x.c||'—'}</div></div>`).join('')}
+  </div>`;
+},
+
+/* ════ DEPT ════ */
+'dept:apps':()=>{
+  const a=[
+    {id:'ЗП-0024',sup:'ООО «ФрешФрут»',d:'01.08.2026',s:['На рассмотрении',STC.orange],act:true},
+    {id:'ЗП-0023',sup:'ООО «ВолгаОвощ»',d:'30.07.2026',s:['На рассмотрении',STC.orange],act:true},
+    {id:'ЗП-0022',sup:'ИП Сидоров А.В.',d:'28.07.2026',s:['Одобрена',STC.green],act:false},
+    {id:'ЗП-0021',sup:'ООО «АгроЮг»',d:'25.07.2026',s:['Возвращена',STC.red],act:false},
+  ];
+  return `<div class="page-head"><h2 class="title">Заявки поставщиков на статус производителя</h2></div>
+  ${flt(['Статус','Дата'])}
+  <div class="table">
+    <div class="thead" style="grid-template-columns:90px 1fr 110px 160px 200px"><div>№</div><div>Поставщик</div><div>Дата</div><div>Статус</div><div></div></div>
+    ${a.map(x=>`<div class="trow" style="grid-template-columns:90px 1fr 110px 160px 200px"><div class="cell-id">${x.id}</div><div class="cell">${x.sup}</div><div class="cell cell-muted">${x.d}</div><div>${st(x.s[0],x.s[1])}</div><div>${x.act?'<div style="display:flex;gap:6px"><button class="btn btn-primary btn-sm">Одобрить</button><button class="btn btn-sm">Вернуть</button></div>':''}</div></div>`).join('')}
+  </div>${pg(4,12)}`;
+},
+
+'dept:tenders':()=>{
+  const t=[
+    {id:'ТД-0045',pl:'г. Обнинск, ул. Промышленная, 15',sup:'ООО «АгроФрэш»',per:'01.09 – 30.09',bids:3,s:['Выбор СК',STC.orange],ass:''},
+    {id:'ТД-0044',pl:'г. Краснодар, ул. Западная, 8',sup:'ООО «ЮгАгро»',per:'01.08 – 31.08',bids:2,s:['СК назначена',STC.green],ass:'КубаньКачество'},
+    {id:'ТД-0043',pl:'г. Новосибирск, ул. Складская, 3',sup:'ООО «СибПлод»',per:'01.09 – 30.09',bids:0,s:['Открыт',STC.gray],ass:''},
+  ];
+  const b=[
+    {sk:'МосКонтроль',price:'7 500 ₽ / смена',d:'03.08'},
+    {sk:'ЦентрСюрвей',price:'8 200 ₽ / смена',d:'04.08'},
+    {sk:'ВолгаСюрвей',price:'9 000 ₽ / смена',d:'02.08'},
+  ];
+  return `<div class="page-head"><h2 class="title">Тендеры на осмотр площадок</h2><button class="btn btn-primary">+ Создать тендер</button></div>
+  ${flt(['Статус','Период'])}
+  <div class="table">
+    <div class="thead" style="grid-template-columns:90px 1fr 140px 90px 150px 160px"><div>№</div><div>Площадка / Поставщик</div><div>Период</div><div>Откликов</div><div>Статус</div><div>СК</div></div>
+    ${t.map(x=>`<div class="trow" style="grid-template-columns:90px 1fr 140px 90px 150px 160px"><div class="cell-id">${x.id}</div><div><div class="cell" style="font-weight:600">${x.pl}</div><div class="cell-sub">${x.sup}</div></div><div class="cell cell-muted">${x.per}</div><div class="cell" style="${x.bids?'color:var(--white);font-weight:600':'color:var(--sub)'}">${x.bids}</div><div>${st(x.s[0],x.s[1])}</div><div class="cell ${x.ass?'':'cell-muted'}">${x.ass||'—'}</div></div>`).join('')}
+  </div>
+  <div class="card" style="margin-top:20px;overflow:hidden">
+    <div class="group-head"><div><div class="g-title" style="font-size:16px">ТД-0045 — Отклики сюрвейерских компаний</div><div class="g-sub">г. Обнинск, ул. Промышленная, 15 · ООО «АгроФрэш»</div></div><span class="tag">Выбор СК</span></div>
+    ${b.map(x=>`<div class="bid-row"><span class="bid-sk">${x.sk}</span><span class="bid-price">${x.price}</span><span class="bid-date">от ${x.d}</span><button class="btn btn-primary btn-sm">Назначить</button></div>`).join('')}
+  </div>`;
+},
+
+'dept:orders':()=>{
+  const g=[
+    {sk:'МосКонтроль',pl:'г. Обнинск, ул. Промышленная, 15',o:[
+      {id:'ОС-1201',sup:'ООО «АгроФрэш»',d:'11.08.2026',s:['Осмотрен',STC.green]},
+      {id:'ОС-1202',sup:'ООО «АгроФрэш»',d:'13.08.2026',s:['Активный',STC.orange]},
+      {id:'ОС-1208',sup:'ООО «АгроФрэш»',d:'18.08.2026',s:['Предстоит',STC.gray]},
+      {id:'ОС-1215',sup:'ООО «АгроФрэш»',d:'22.08.2026',s:['Предстоит',STC.gray]},
+    ]},
+    {sk:'КубаньКачество',pl:'г. Краснодар, ул. Западная, 8',o:[
+      {id:'ОС-1203',sup:'ООО «ЮгАгро»',d:'11.08.2026',s:['Осмотрен',STC.green]},
+      {id:'ОС-1204',sup:'ООО «ЮгАгро»',d:'14.08.2026',s:['Активный',STC.orange]},
+      {id:'ОС-1211',sup:'ООО «ЮгАгро»',d:'20.08.2026',s:['Предстоит',STC.gray]},
+    ]},
+  ];
+  return `<div class="page-head"><h2 class="title">Заказы на осмотр</h2></div>
+  <div class="subtitle">Заказы подтягиваются автоматически из системы и распределяются по назначенным СК</div>
+  ${flt(['СК','Статус','Период'])}
+  ${g.map(x=>{
+    const dn=x.o.filter(o=>o.s[0]==='Осмотрен').length;
+    return `<div class="card" style="margin-bottom:16px;overflow:hidden">
+      <div class="group-head"><div><div class="g-title">${x.sk}</div><div class="g-sub">${x.pl}</div></div><span class="tag">${dn}/${x.o.length} осмотрено</span></div>
+      <div class="thead" style="grid-template-columns:110px 1fr 120px 130px;padding:12px 22px;border-bottom:1px solid var(--divider)"><div>Заказ</div><div>Поставщик</div><div>Дата</div><div>Статус</div></div>
+      ${x.o.map(o=>`<div class="trow" style="grid-template-columns:110px 1fr 120px 130px;padding:0 22px;min-height:52px"><div class="cell-id" style="padding:12px 0">${o.id}</div><div class="cell" style="padding:12px 0">${o.sup}</div><div class="cell cell-muted" style="padding:12px 0">${o.d}</div><div style="padding:12px 0">${st(o.s[0],o.s[1])}</div></div>`).join('')}
+    </div>`;
+  }).join('')}`;
+},
+
+'dept:reports':()=>`
+  <div class="page-head"><h2 class="title">Отчётность</h2><div class="tabs"><button class="tab">Неделя</button><button class="tab active">Месяц</button></div></div>
+  <div class="stats">
+    ${[{l:'Всего заказов',v:'124'},{l:'Осмотрено',v:'98'},{l:'Активных тендеров',v:'12'},{l:'Заявок на статус',v:'4'}].map(s=>`<div class="stat"><div class="s-label">${s.l}</div><div class="s-value">${s.v}</div></div>`).join('')}
+  </div>
+  <div class="card card-pad" style="max-width:640px">
+    <div class="card-title">Выполнение осмотров по СК</div>
+    ${[{n:'МосКонтроль',d:28,t:32,p:88},{n:'КубаньКачество',d:22,t:24,p:92},{n:'СибКонтроль',d:14,t:18,p:78},{n:'УралКачество',d:15,t:15,p:100}].map(s=>{
+      const c=s.p>=90?STC.green:s.p>=80?STC.orange:STC.red;
+      return `<div class="prog-row"><div class="prog-top"><span class="p-name">${s.n}</span><span class="p-val">${s.d}/${s.t} (${s.p}%)</span></div><div class="prog-bar"><div class="prog-fill" style="width:${s.p}%;background:${c}"></div></div></div>`;
+    }).join('')}
+  </div>`,
+
+/* ════ SK ════ */
+'sk:tenders':()=>{
+  const t=[
+    {id:'ТД-0045',pl:'г. Обнинск, ул. Промышленная, 15',sup:'ООО «АгроФрэш»',per:'01.09 – 30.09',desc:'Площадка 1200 м², отгрузка 3–4 раза в неделю, бананы, цитрусовые. Необходим осмотр каждой отгрузки.',won:false},
+    {id:'ТД-0046',pl:'г. Тула, ул. Заводская, 7',sup:'ООО «ЦентрОвощ»',per:'01.09 – 30.09',desc:'Площадка 800 м², отгрузка 2 раза в неделю. Томаты, огурцы, перец.',won:false},
+    {id:'ТД-0043',pl:'г. Краснодар, ул. Западная, 8',sup:'ООО «ЮгАгро»',per:'01.08 – 31.08',desc:'',won:true},
+  ];
+  return `<div class="page-head"><h2 class="title">Доступные тендеры</h2></div>
+  ${flt(['Регион','Статус'])}
+  ${t.map(x=>`<div class="tender-card">
+    <div class="tender-top"><div><div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span class="tender-name">${x.pl}</span>${x.won?'<span class="tag" style="color:var(--green)">Выиграно</span>':''}</div><div class="tender-meta">${x.sup} · Период: ${x.per} · ${x.id}</div></div>${x.won?'':'<button class="btn btn-primary">Подать отклик</button>'}</div>
+    ${x.desc?`<div class="tender-desc">${x.desc}</div>`:''}
+    ${x.won?'':`<div class="tender-bid"><span class="bid-label">Ваша цена:</span><div class="bid-input">₽ / смена</div><button class="btn btn-primary btn-sm">Отправить</button></div>`}
+  </div>`).join('')}`;
+},
+
+'sk:platforms':()=>{
+  const p={pl:'г. Краснодар, ул. Западная, 8',sup:'ООО «ЮгАгро»',per:'01.08 – 31.08',price:'8 200 ₽ / смена',o:[
+    {id:'ОС-1203',d:'11.08',s:['Осмотрен',STC.green]},
+    {id:'ОС-1204',d:'14.08',s:['Активный',STC.orange]},
+    {id:'ОС-1210',d:'18.08',s:['Предстоит',STC.gray]},
+  ]};
+  return `<div class="page-head"><h2 class="title">Назначенные площадки</h2></div>
+  <div class="card" style="overflow:hidden">
+    <div class="group-head" style="display:block"><div class="g-title">${p.pl}</div><div class="g-sub">${p.sup} · ${p.per} · ${p.price}</div></div>
+    ${p.o.map(o=>`<div class="trow" style="grid-template-columns:110px 120px 1fr;padding:0 22px;min-height:48px"><div class="cell-id" style="padding:12px 0">${o.id}</div><div class="cell cell-muted" style="padding:12px 0">${o.d}</div><div style="padding:12px 0">${st(o.s[0],o.s[1])}</div></div>`).join('')}
+  </div>`;
+},
+
+/* ════ SURVEYOR ════ */
+'surveyor:orders':()=>{
+  const o=[
+    {id:'ОС-1203',pl:'г. Краснодар, ул. Западная, 8',sup:'ООО «ЮгАгро»',d:'11.08.2026',s:['Осмотрен',STC.green],btn:'<button class="btn btn-sm">Просмотр</button>'},
+    {id:'ОС-1204',pl:'г. Краснодар, ул. Западная, 8',sup:'ООО «ЮгАгро»',d:'14.08.2026',s:['Заполнить акт',STC.orange],btn:`<button class="btn btn-primary btn-sm" onclick="go('surveyor','act')">Открыть акт</button>`},
+    {id:'ОС-1210',pl:'г. Краснодар, ул. Западная, 8',sup:'ООО «ЮгАгро»',d:'18.08.2026',s:['Предстоит',STC.gray],btn:''},
+  ];
+  return `<div class="page-head"><h2 class="title">Мои заказы на осмотр</h2></div>
+  ${flt(['Статус','Дата'])}
+  <div class="table">
+    <div class="thead" style="grid-template-columns:110px 1fr 130px 150px 140px"><div>Заказ</div><div>Площадка / Поставщик</div><div>Дата</div><div>Статус</div><div></div></div>
+    ${o.map(x=>`<div class="trow" style="grid-template-columns:110px 1fr 130px 150px 140px"><div class="cell-id">${x.id}</div><div><div class="cell" style="font-weight:600">${x.pl}</div><div class="cell-sub">${x.sup}</div></div><div class="cell cell-muted">${x.d}</div><div>${st(x.s[0],x.s[1])}</div><div>${x.btn}</div></div>`).join('')}
+  </div>`;
+},
+
+'surveyor:act':()=>{
+  const pos=[{name:'Томаты круглые',plu:'3652100'},{name:'Огурцы короткие',plu:'3651200'}];
+  return `<div class="page-head"><h2 class="title">Акт осмотра · ОС-1204</h2><span class="tag" style="color:var(--orange)">Черновик</span></div>
+  <div style="max-width:920px">
+    <div class="card card-pad" style="margin-bottom:20px">
+      <div class="card-title">Общие сведения</div>
+      <div class="grid2">
+        ${fi('Номер заказа','','ОС-1204')}${fi('Дата осмотра','ДД.ММ.ГГГГ')}
+        ${fi('Поставщик','','ООО «ЮгАгро»')}${fi('Площадка','','г. Краснодар, ул. Западная, 8')}
+        ${fi('ФИО сюрвейера','Введите ФИО')}${fi('Время осмотра (начало – конец)','09:00 – 12:00')}
+      </div>
+    </div>
+    <div class="card card-pad" style="margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px"><div class="card-title" style="margin:0">Позиции осмотра</div><button class="btn btn-sm">+ Добавить позицию</button></div>
+      ${pos.map((p,i)=>`<div class="pos-block">
+        <div class="pos-head"><span class="pos-name">Позиция ${i+1}</span><span class="pos-del">Удалить</span></div>
+        <div class="grid3">${fi('Наименование','',p.name)}${fi('PLU','',p.plu)}${fi('Количество (шт / кг)','')}</div>
+        <div class="grid2">${fi('% отхода','')}${fi('Примечание к отходу','')}</div>
+        <div class="grid2">${fi('% нестандарта','')}${fi('Примечание к нестандарту','')}</div>
+        <div class="grid2">${fi('% некалибра','')}${fi('Примечание к некалибру','')}</div>
+        ${fi('Примечание','','',true)}
+      </div>`).join('')}
+    </div>
+    <div class="card card-pad" style="margin-bottom:20px">
+      <div class="card-title">Фотографии</div>
+      <div class="dropzone"><div class="dz-plus">+</div><div class="dz-main">Перетащите фото или нажмите для загрузки</div><div class="dz-hint">JPG, PNG до 10 МБ · до 20 файлов</div></div>
+    </div>
+    <div class="form-actions" style="justify-content:space-between"><button class="btn">Сохранить черновик</button><button class="btn btn-primary">Отправить акт</button></div>
+  </div>`;
+},
+};
+
+function placeholder(){return '<div style="padding:60px;text-align:center;color:var(--sub);font-size:15px;font-weight:500">Экран в разработке</div>';}
+function go(r,s){S.role=r;S.screen=s;render();}
+function render(){
+  document.getElementById('rolebar').innerHTML=ROLES.map(r=>`<button class="role-btn ${r.id===S.role?'active':''}" onclick="go('${r.id}','${DEF[r.id]}')">${r.label}</button>`).join('');
+  document.getElementById('nav').innerHTML=MENUS[S.role].map(m=>`<div class="nav-item ${m.id===S.screen?'active':''}" onclick="go('${S.role}','${m.id}')">${m.label}</div>`).join('');
+  const k=S.role+':'+S.screen;
+  document.getElementById('content').innerHTML=(SC[k]||placeholder)();
+  document.getElementById('content').scrollTop=0;
+}
+render();
+</script>
+</body>
+</html>
