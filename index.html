@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>АРМ Сюрвейера</title>
 <style>
-:root{--bg:#1A1A1A;--sb:#111;--card:#242424;--ch:#2A2A2A;--inp:#2C2C2C;--brd:#555;--bdg:#3A3A3A;--sba:#2A2A2A;--div:#2A2A2A;--tab:#333;--pg:#444;--wh:#FFF;--tx:#E0E0E0;--th:#888;--sub:#777;--st:#AAA;--bt:#D0D0D0;--gr:#4CAF50;--or:#F0932B;--rd:#E05252;--gs:#7A7A82;--r:8px;--rl:12px;--rp:20px;--rs:10px;--f:'Inter','Roboto',-apple-system,sans-serif}
+:root{--bg:#1A1A1A;--sb:#111;--card:#242424;--ch:#2A2A2A;--inp:#2C2C2C;--brd:#555;--bdg:#3A3A3A;--sba:#2A2A2A;--div:#2A2A2A;--tab:#333;--wh:#FFF;--tx:#E0E0E0;--th:#888;--sub:#777;--st:#AAA;--bt:#D0D0D0;--gr:#4CAF50;--or:#F0932B;--rd:#E05252;--gs:#7A7A82;--r:8px;--rl:12px;--rp:20px;--rs:10px;--f:'Inter','Roboto',-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--tx);font-family:var(--f);-webkit-font-smoothing:antialiased}button{font-family:var(--f);cursor:pointer}input,textarea{font-family:var(--f)}
 .rb{height:44px;background:var(--sb);border-bottom:1px solid var(--div);display:flex;align-items:center;padding:0 24px;gap:4px;position:sticky;top:0;z-index:20}
 .rb-b{padding:6px 16px;border-radius:var(--r);border:none;background:transparent;color:var(--th);font-size:13px;font-weight:500}.rb-b.a{background:var(--tab);color:var(--wh)}.rb-b:hover:not(.a){color:var(--tx)}
 .ly{display:flex;min-height:calc(100vh - 44px)}.sb{width:232px;background:var(--sb);border-right:1px solid var(--div);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:44px;height:calc(100vh - 44px)}
 .lg{padding:20px 16px 16px;border-bottom:1px solid var(--div)}.lg-i{width:40px;height:40px;border-radius:var(--r);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--wh)}
 .nv{flex:1;padding:10px 8px;overflow-y:auto}.ni{padding:12px 16px;border-radius:var(--rs);margin-bottom:2px;color:var(--st);font-size:14px;font-weight:500;cursor:pointer;height:48px;display:flex;align-items:center}
-.ni.a{background:var(--sba);color:var(--wh)}.ni:hover:not(.a){background:#1E1E1E;color:var(--tx)}
-.lo{padding:16px;border-top:1px solid var(--div);font-size:14px;color:var(--sub);font-weight:500;cursor:pointer}.ct{flex:1;padding:36px 40px;overflow-y:auto;max-width:1400px}
+.ni.a{background:var(--sba);color:var(--wh)}.ni:hover:not(.a){background:#1E1E1E}
+.lo{padding:16px;border-top:1px solid var(--div);font-size:14px;color:var(--sub);font-weight:500;cursor:pointer}
+.ct{flex:1;padding:36px 40px;overflow-y:auto;max-width:1400px}
 .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}h2.t{font-size:23px;font-weight:600;color:var(--wh)}.su{font-size:13px;color:var(--sub);margin:-18px 0 22px}
 .b{padding:10px 20px;border-radius:var(--r);font-size:14px;font-weight:500;border:1px solid var(--brd);background:transparent;color:var(--wh)}.b:hover{background:var(--ch)}
 .bp{background:var(--wh);color:#111;border-color:var(--wh)}.bp:hover{background:#F0F0F0}.bs{padding:7px 14px;font-size:13px}.bd{color:var(--rd);border-color:var(--brd)}
@@ -23,13 +24,11 @@
 .tb{background:var(--card);border-radius:var(--rl);overflow:hidden}.hd,.rw{display:grid;align-items:center}.hd{padding:14px 20px;border-bottom:1px solid var(--div)}.hd div{font-size:13px;color:var(--th)}
 .rw{padding:0 20px;min-height:64px;border-bottom:1px solid var(--div)}.rw:last-child{border-bottom:none}.rw:hover{background:var(--ch)}.rw>div{padding:14px 0}
 .cl{font-size:14px;color:var(--tx)}.ci{font-size:14px;color:var(--wh);font-weight:600}.cs{font-size:12px;color:var(--sub);margin-top:3px}.cm{color:var(--sub)}
-.pg2{display:flex;justify-content:space-between;padding:14px 0;font-size:13px;color:var(--sub)}
 .cd{background:var(--card);border-radius:var(--rl)}.cp{padding:28px}.ctt{font-size:18px;font-weight:600;color:var(--wh);margin-bottom:22px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
 .fd{margin-bottom:18px}.fd label{display:block;font-size:12px;color:var(--th);margin-bottom:7px}
 .fd input,.fd textarea,.fd .fs{width:100%;padding:11px 14px;border-radius:var(--r);background:var(--inp);border:1px solid var(--brd);color:var(--tx);font-size:14px;outline:none}
 .fd input::placeholder,.fd textarea::placeholder{color:var(--sub)}.fd textarea{min-height:82px;resize:none}.fd .fs{display:flex;justify-content:space-between;color:var(--sub);cursor:pointer}
-.du{padding:16px;border-radius:var(--r);border:1px dashed var(--brd);background:var(--inp);display:flex;align-items:center;gap:12px;margin-bottom:12px;cursor:pointer}.du:hover{border-color:var(--st)}
 .fa{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
 .gh{padding:18px 22px;border-bottom:1px solid var(--div);display:flex;justify-content:space-between;align-items:center}.gt{font-size:17px;font-weight:600;color:var(--wh)}.gs2{font-size:13px;color:var(--sub);margin-top:3px}
 .sts{display:flex;gap:14px;margin-bottom:28px;flex-wrap:wrap}.sta{background:var(--card);border-radius:var(--rl);padding:22px 24px;flex:1 1 180px}.sl{font-size:13px;color:var(--th);margin-bottom:8px}.sv{font-size:30px;font-weight:600;color:var(--wh)}
@@ -37,297 +36,222 @@
 .tc{background:var(--card);border-radius:var(--rl);margin-bottom:16px;overflow:hidden}
 .tt{padding:20px 22px;border-bottom:1px solid var(--div);display:flex;justify-content:space-between;align-items:flex-start}.tn{font-size:17px;font-weight:600;color:var(--wh)}.tm{font-size:13px;color:var(--sub);margin-top:5px}
 .po{background:var(--ch);border-radius:var(--rl);padding:24px;margin-bottom:16px}
-.dz{border:1px dashed var(--brd);border-radius:var(--rl);padding:28px 16px;text-align:center;cursor:pointer}.dz:hover{border-color:var(--st)}
-.dz-sm{border:1px dashed var(--brd);border-radius:var(--r);padding:14px 12px;text-align:center;cursor:pointer;margin-top:12px}.dz-sm:hover{border-color:var(--st)}
+.dz-s{border:1px dashed var(--brd);border-radius:var(--r);padding:10px 12px;text-align:center;cursor:pointer;margin-top:8px;font-size:12px;color:var(--sub)}.dz-s:hover{border-color:var(--st)}
 .timer{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--rp);background:#2a2018;font-size:12px;font-weight:600;color:var(--or)}
 .tabs{display:flex;gap:4px}.tab{padding:7px 16px;border-radius:var(--r);font-size:14px;font-weight:500;background:transparent;border:none;color:var(--th)}.tab.a{background:var(--tab);color:var(--wh)}
+.strike{text-decoration:line-through;color:var(--sub);font-size:13px}
+.claim{padding:5px 10px;border-radius:var(--r);background:var(--inp);border:1px solid var(--brd);font-size:12px;color:var(--sub);cursor:pointer;display:flex;align-items:center;gap:4px}
+.passport-link{font-size:12px;color:var(--st);text-decoration:underline;cursor:pointer;margin-top:4px;display:inline-block}
 </style>
 </head>
 <body>
 <div class="rb" id="rb"></div>
 <div class="ly"><aside class="sb"><div class="lg"><div class="lg-i">X5</div></div><nav class="nv" id="nv"></nav><div class="lo">Выход</div></aside><main class="ct" id="ct"></main></div>
 <script>
-const R=[{id:'supplier',l:'Поставщик'},{id:'kd',l:'Коммерческий деп.'},{id:'dept',l:'Отдел самовывоза'},{id:'sk',l:'Представитель СК'},{id:'surveyor',l:'Сюрвейер'}];
+const R=[{id:'dept',l:'Отдел самовывоза'},{id:'sk',l:'Представитель СК'},{id:'surveyor',l:'Сюрвейер'}];
 const M={
-supplier:[{id:'form',l:'Подать документы'},{id:'status',l:'Мои заявки'},{id:'profile',l:'Профиль'}],
-kd:[{id:'suppliers',l:'Поставщики'},{id:'reqstatus',l:'Заявка на статус'},{id:'reqsk',l:'Заявка на назначение СК'},{id:'myrequests',l:'Мои заявки'},{id:'profile',l:'Профиль'}],
-dept:[{id:'verify',l:'Верификация статуса'},{id:'dist',l:'Распределение площадок'},{id:'plat',l:'Площадки и СК'},{id:'orders',l:'Заказы на осмотр'},{id:'reports',l:'Отчётность'},{id:'profile',l:'Профиль'}],
+dept:[{id:'verify',l:'Верификация статуса'},{id:'dist',l:'Распределение площадок'},{id:'orders',l:'Заказы на осмотр'},{id:'reports',l:'Отчётность'},{id:'profile',l:'Профиль'}],
 sk:[{id:'inbox',l:'Входящие заявки'},{id:'platforms',l:'Назначенные площадки'},{id:'profile',l:'Профиль'}],
 surveyor:[{id:'orders',l:'Заказы на осмотр'},{id:'act',l:'Акт осмотра'},{id:'profile',l:'Профиль'}]
 };
-const DF={supplier:'form',kd:'suppliers',dept:'verify',sk:'inbox',surveyor:'orders'};
+const DF={dept:'verify',sk:'inbox',surveyor:'orders'};
 const C={gr:'var(--gr)',or:'var(--or)',rd:'var(--rd)',gs:'var(--gs)'};
-let S={r:'supplier',s:'form'};
+let S={r:'dept',s:'verify'};
 const st=(l,c)=>`<span class="ss"><span class="dt" style="background:${c}"></span><span style="color:${c}">${l}</span></span>`;
 const flt=a=>`<div class="fl"><div class="fi2" style="min-width:220px">Поиск</div>${a.map(f=>`<div class="fi2">${f}<span style="font-size:9px;color:var(--sub)">▼</span></div>`).join('')}</div>`;
-const du=l=>`<div class="du"><span style="font-size:18px;color:var(--sub)">+</span><span style="font-size:13px;color:var(--st);flex:1">${l}</span><span style="font-size:12px;color:var(--sub)">PDF, JPG, PNG</span></div>`;
 const fi=(l,p,v,a)=>a?`<div class="fd"><label>${l}</label><textarea placeholder="${p||''}">${v||''}</textarea></div>`:`<div class="fd"><label>${l}</label><input value="${v||''}" placeholder="${p||''}"></div>`;
 const sel=(l,p)=>`<div class="fd"><label>${l}</label><div class="fs">${p||'Выбрать'}<span style="font-size:10px">▼</span></div></div>`;
-const dzSmall=()=>`<div class="dz-sm"><span style="color:var(--sub);font-size:13px">+ Прикрепить фото по позиции (JPG, PNG)</span></div>`;
+const claim=()=>`<div class="claim">Претензия <span style="font-size:9px">▼</span></div>`;
+const photoParam=label=>`<div class="dz-s">+ Фото: ${label}</div>`;
 
 const P={
-// ═══ SUPPLIER ═══
-'supplier:form':()=>`
-<div class="ph"><h2 class="t">Подача документов на статус производителя</h2></div>
-<div class="su">Заполните форму и приложите документы. Заявка будет направлена вашему коммерческому менеджеру в КД для дальнейшей обработки.</div>
-<div style="max-width:860px">
-<div class="cd cp" style="margin-bottom:20px">
-<div class="ctt">Сведения об организации</div>
-<div class="g2">
-${fi('Полное наименование','ООО «...» / ИП ...')}${fi('ИНН','10 или 12 цифр')}
-${fi('ОГРН / ОГРНИП','13 или 15 цифр')}${fi('Код поставщика (ТОРГ)','Номер поставщика в системе')}
-${fi('Адрес производственной площадки','Должен совпадать с адресом отгрузки')}${fi('Адрес отгрузки','Адрес, откуда будут отгружаться товары')}
-${fi('Контактное лицо на площадке (ФИО)','ФИО')}${fi('Телефон контактного лица','+7...')}
-${fi('E-mail','email@company.ru')}${sel('Регион','Выбрать регион')}
-</div>
-${fi('Позиции (PLU), планируемые к отгрузке','Перечислите культуры и PLU...','',true)}
-${fi('Планируемые недельные объёмы','Кол-во паллет/неделю, частота отгрузок...','',true)}
-</div>
-<div class="cd cp" style="margin-bottom:20px">
-<div class="ctt">Документы</div>
-${du('Документы на землю (право собственности / договор аренды)')}
-${du('Документы на склад/хранилище (адрес должен совпадать с адресом отгрузки)')}
-${du('УПД на закупку семян + сертификаты соответствия на семена')}
-${du('УПД на закупку агрохимикатов / пестицидов / удобрений')}
-${du('Подтверждение регистрации в ФГИС «Сатурн»')}
-${du('Подтверждение регистрации в ФГИС «Семеноводство»')}
-${du('Подтверждение аффилированности (если поставщик и изготовитель — разные ЮЛ)')}
-${du('Реестр членов кооператива (для кооперативов)')}
-</div>
-<div class="fa"><button class="b">Сохранить черновик</button><button class="b bp">Отправить в КД</button></div>
-</div>`,
 
-'supplier:status':()=>`
-<div class="ph"><h2 class="t">Мои заявки</h2></div>
-<div class="tb">
-<div class="hd" style="grid-template-columns:100px 120px 170px 1fr"><div>№</div><div>Дата</div><div>Статус</div><div>Комментарий</div></div>
-${[
-{id:'ЗП-0024',d:'01.08.2026',s:['Передана в ГККС',C.or],c:'КД передал заявку на верификацию'},
-{id:'ЗП-0019',d:'15.07.2026',s:['Возвращена',C.rd],c:'Отсутствуют документы на землю, нет подтверждения ФГИС «Сатурн»'},
-{id:'ЗП-0011',d:'28.06.2026',s:['Одобрена',C.gr],c:''},
-].map(x=>`<div class="rw" style="grid-template-columns:100px 120px 170px 1fr"><div class="ci">${x.id}</div><div class="cl">${x.d}</div><div>${st(x.s[0],x.s[1])}</div><div class="cl cm">${x.c||'—'}</div></div>`).join('')}
-</div>`,
-
-// ═══ KD ═══
-'kd:suppliers':()=>`
-<div class="ph"><h2 class="t">Поставщики</h2></div>
-${flt(['Статус производителя','Регион'])}
-<div class="tb">
-<div class="hd" style="grid-template-columns:1fr 120px 140px 130px 140px"><div>Поставщик</div><div>Код ТОРГ</div><div>Регион</div><div>Статус</div><div>СК</div></div>
-${[
-{n:'ООО «АгроФрэш»',code:'1002345',reg:'Калужская обл.',s:['Производитель',C.gr],sk:'МосКонтроль'},
-{n:'ООО «ЮгАгро»',code:'1005678',reg:'Краснодарский кр.',s:['Производитель',C.gr],sk:'КубаньКачество'},
-{n:'ООО «ФрешФрут»',code:'1009012',reg:'Московская обл.',s:['На верификации',C.or],sk:'—'},
-{n:'ООО «Агрохаб»',code:'1011234',reg:'Волгоградская обл.',s:['Нет статуса',C.gs],sk:'—'},
-].map(x=>`<div class="rw" style="grid-template-columns:1fr 120px 140px 130px 140px"><div class="cl" style="font-weight:600">${x.n}</div><div class="cl cm">${x.code}</div><div class="cl cm">${x.reg}</div><div>${st(x.s[0],x.s[1])}</div><div class="cl ${x.sk==='—'?'cm':''}">${x.sk}</div></div>`).join('')}
-</div>`,
-
-'kd:reqstatus':()=>`
-<div class="ph"><h2 class="t">Заявка на подтверждение статуса производителя</h2></div>
-<div class="su">Проверьте документы поставщика на сетевом диске и отправьте запрос в ГККС на верификацию</div>
-<div style="max-width:860px">
-<div class="cd cp" style="margin-bottom:20px">
-<div class="ctt">Данные поставщика</div>
-<div class="g2">
-${sel('Поставщик','Выбрать из справочника')}${fi('Код поставщика ТОРГ','Заполнится автоматически')}
-${fi('Адрес производственной площадки','Адрес')}${fi('Адрес отгрузки','Адрес')}
-${fi('Контакты на площадке (ФИО, телефон, e-mail)','ФИО, +7..., email')}
-${fi('Планируемая дата выхода СК','ДД.ММ.ГГГГ')}
-</div>
-${fi('Планируемые объёмы и перечень PLU к осмотру','Укажите недельные объёмы, PLU...','',true)}
-</div>
-<div class="cd cp" style="margin-bottom:20px">
-<div class="ctt">Документы (проверьте наличие на P:\\Производители_FROV)</div>
-<div style="font-size:13px;color:var(--sub);margin-bottom:16px">Отметьте документы, которые загружены на сетевой диск</div>
-${['Документы на землю','Документы на склад/хранилище','УПД на семена + сертификаты','УПД на агрохимикаты/удобрения','ФГИС «Сатурн»','ФГИС «Семеноводство»','Подтверждение аффилированности','Реестр кооператива'].map(d=>
-`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--div)">
-<div style="width:18px;height:18px;border:2px solid var(--brd);border-radius:4px;flex-shrink:0"></div>
-<span style="font-size:14px;color:var(--tx)">${d}</span>
-</div>`).join('')}
-</div>
-${fi('Комментарий для ГККС','Дополнительная информация...','',true)}
-<div class="fa"><button class="b">Сохранить</button><button class="b bp">Отправить запрос в ГККС</button></div>
-</div>`,
-
-'kd:reqsk':()=>`
-<div class="ph"><h2 class="t">Заявка на назначение СК</h2></div>
-<div class="su">Отправьте запрос в ГККС на назначение сюрвейерской компании для поставщика с подтверждённым статусом производителя</div>
-<div style="max-width:860px">
-<div class="cd cp" style="margin-bottom:20px">
-<div class="ctt">Данные заявки</div>
-<div class="g2">
-${sel('Поставщик (только со статусом «Производитель»)','Выбрать')}${fi('Код ТОРГ','Авто')}
-${fi('Адрес площадки','Авто')}${fi('Планируемая дата выхода СК','ДД.ММ.ГГГГ')}
-</div>
-${fi('Недельные объёмы и перечень PLU','','',true)}
-${fi('Контакты на площадке (ФИО, телефон, e-mail)','')}
-</div>
-<div class="fa"><button class="b bp">Отправить запрос в ГККС</button></div>
-</div>`,
-
-'kd:myrequests':()=>`
-<div class="ph"><h2 class="t">Мои заявки</h2></div>
-${flt(['Тип','Статус'])}
-<div class="tb">
-<div class="hd" style="grid-template-columns:90px 100px 1fr 140px 180px"><div>№</div><div>Тип</div><div>Поставщик</div><div>Дата</div><div>Статус</div></div>
-${[
-{id:'ЗВ-0041',type:'Статус',sup:'ООО «ФрешФрут»',d:'01.08.2026',s:['На верификации в ГККС',C.or]},
-{id:'ЗВ-0040',type:'Назн. СК',sup:'ООО «АгроФрэш»',d:'28.07.2026',s:['СК назначена',C.gr]},
-{id:'ЗВ-0039',type:'Статус',sup:'ООО «Агрохаб»',d:'20.07.2026',s:['Возвращена',C.rd]},
-].map(x=>`<div class="rw" style="grid-template-columns:90px 100px 1fr 140px 180px"><div class="ci">${x.id}</div><div><span class="tg">${x.type}</span></div><div class="cl">${x.sup}</div><div class="cl cm">${x.d}</div><div>${st(x.s[0],x.s[1])}</div></div>`).join('')}
-</div>`,
-
-// ═══ DEPT ═══
+// ═══ DEPT: ВЕРИФИКАЦИЯ ═══
 'dept:verify':()=>`
 <div class="ph"><h2 class="t">Верификация статуса производителя</h2></div>
-<div class="su">Входящие запросы от КД на проверку документов. Срок — 3 рабочих дня.</div>
+<div class="su">Входящие запросы от КД. Проверка документов поставщика, подтверждение или отклонение статуса. Срок — 3 рабочих дня.</div>
 ${flt(['Статус','Дата'])}
 <div class="tb">
-<div class="hd" style="grid-template-columns:90px 1fr 120px 130px 160px 200px"><div>№</div><div>Поставщик</div><div>Код ТОРГ</div><div>Дата запроса</div><div>Статус</div><div></div></div>
+<div class="hd" style="grid-template-columns:90px 1fr 120px 120px 100px 160px 200px"><div>№</div><div>Поставщик</div><div>Код ТОРГ</div><div>Регион</div><div>Тип</div><div>Статус</div><div></div></div>
 ${[
-{id:'ЗВ-0041',sup:'ООО «ФрешФрут»',code:'1009012',d:'01.08.2026',s:['На проверке',C.or],a:true},
-{id:'ЗВ-0040',sup:'ООО «АгроФрэш»',code:'1002345',d:'28.07.2026',s:['Подтверждён',C.gr],a:false},
-{id:'ЗВ-0039',sup:'ООО «Агрохаб»',code:'1011234',d:'20.07.2026',s:['Отклонён',C.rd],a:false},
-].map(x=>`<div class="rw" style="grid-template-columns:90px 1fr 120px 130px 160px 200px"><div class="ci">${x.id}</div><div class="cl" style="font-weight:600">${x.sup}</div><div class="cl cm">${x.code}</div><div class="cl cm">${x.d}</div><div>${st(x.s[0],x.s[1])}</div>
-<div>${x.a?'<div style="display:flex;gap:6px"><button class="b bp bs">Подтвердить</button><button class="b bs">Отклонить</button></div>':''}</div></div>`).join('')}
+{id:'ЗВ-0041',sup:'ООО «ФрешФрут»',code:'1009012',reg:'Моск. обл.',type:'Произв.',s:['На проверке',C.or],a:true},
+{id:'ЗВ-0040',sup:'ООО «АгроФрэш»',code:'1002345',reg:'Калужская',type:'Произв.',s:['Подтверждён',C.gr],a:false},
+{id:'ЗВ-0039',sup:'ООО «Агрохаб»',code:'1011234',reg:'Волгогр.',type:'Агрегатор',s:['Отклонён',C.rd],a:false},
+].map(x=>`<div class="rw" style="grid-template-columns:90px 1fr 120px 120px 100px 160px 200px">
+<div class="ci">${x.id}</div><div class="cl" style="font-weight:600">${x.sup}</div><div class="cl cm">${x.code}</div><div class="cl cm">${x.reg}</div>
+<div><span class="tg" style="font-size:11px">${x.type}</span></div><div>${st(x.s[0],x.s[1])}</div>
+<div>${x.a?'<div style="display:flex;gap:6px"><button class="b bp bs">Подтвердить</button><button class="b bs">Отклонить</button></div>':''}</div>
+</div>`).join('')}
 </div>`,
 
+// ═══ DEPT: РАСПРЕДЕЛЕНИЕ (merged with Площадки и СК) ═══
 'dept:dist':()=>`
-<div class="ph"><h2 class="t">Распределение площадок</h2></div>
-<div class="su">Входящие запросы от КД на назначение СК. Система определяет регион и предлагает СК по приоритету из тендерного решения.</div>
+<div class="ph"><h2 class="t">Распределение площадок</h2><button class="b bp">+ Назначить СК</button></div>
+${flt(['Регион','СК','Статус'])}
 
-<div class="cd" style="margin-bottom:20px;overflow:hidden">
+<div class="cd" style="margin-bottom:24px;overflow:hidden">
 <div class="gh"><div><div class="gt">Входящий запрос от КД</div><div class="gs2">ЗВ-0042 · ООО «ФрешФрут» · Московская обл. · от 05.08.2026</div></div><span class="tg" style="color:var(--or)">Ожидает назначения</span></div>
-<div style="padding:16px 22px;font-size:14px;color:var(--st);border-bottom:1px solid var(--div)">
-Площадка: г. Домодедово, территория ФудСити · Объём: 10–15 паллет/нед · PLU: Томат, огурец, перец · Выход СК: 20.08.2026
+<div style="padding:14px 22px;font-size:14px;color:var(--st);border-bottom:1px solid var(--div)">
+Площадка: г. Домодедово, ФудСити · Объём: 10–15 паллет/нед · PLU: Томат, огурец, перец · Выход СК: 20.08.2026
 </div>
 <div style="padding:16px 22px">
 <div style="font-size:13px;color:var(--th);margin-bottom:12px">Доступные СК по региону (приоритет из тендерного решения):</div>
-${[{p:1,sk:'МосКонтроль',pr:'8 990 ₽'},{p:2,sk:'ЦентрСюрвей',pr:'9 500 ₽'},{p:3,sk:'ВолгаСюрвей',pr:'10 200 ₽'}].map(x=>
-`<div style="display:grid;grid-template-columns:40px 1fr 150px 130px;padding:12px 0;align-items:center;border-bottom:1px solid var(--div)">
-<span style="color:var(--sub);font-weight:600">${x.p}</span><span style="color:var(--wh);font-weight:600">${x.sk}</span><span style="color:var(--wh)">${x.pr} / смена</span>
+${[{p:1,sk:'МосКонтроль'},{p:2,sk:'ЦентрСюрвей'},{p:3,sk:'ВолгаСюрвей'}].map(x=>
+`<div style="display:grid;grid-template-columns:40px 1fr 130px;padding:12px 0;align-items:center;border-bottom:1px solid var(--div)">
+<span style="color:var(--sub);font-weight:600">${x.p}</span><span style="color:var(--wh);font-weight:600">${x.sk}</span>
 <button class="b bp bs">Отправить заявку</button></div>`).join('')}
-<div style="font-size:12px;color:var(--sub);margin-top:12px">СК получит заявку и должна ответить в течение 1 рабочего дня. При отказе — переход к следующей по приоритету.</div>
+<div style="font-size:12px;color:var(--sub);margin-top:12px">СК получит заявку и должна ответить в течение 1 рабочего дня. При отказе — заявка переходит к следующей по приоритету.</div>
 </div>
 </div>
 
-<div class="tb">
-<div class="gh"><div class="gt">Все площадки</div></div>
-<div class="hd" style="grid-template-columns:1fr 140px 160px 130px 130px"><div>Площадка / Поставщик</div><div>Регион</div><div>СК</div><div>Цена</div><div>Статус</div></div>
+<div class="cd" style="overflow:hidden">
+<div class="gh"><div class="gt">Распределённые площадки</div></div>
+<div class="hd" style="grid-template-columns:1fr 130px 160px 130px 130px"><div>Площадка / Поставщик</div><div>Регион</div><div>Назначенная СК</div><div>С даты</div><div>Статус</div></div>
 ${[
-{pl:'г. Обнинск, Промышленная 15',sup:'АгроФрэш',reg:'Калужская обл.',sk:'МосКонтроль',pr:'7 500 ₽',s:['Активна',C.gr]},
-{pl:'г. Краснодар, Западная 8',sup:'ЮгАгро',reg:'Краснодарский кр.',sk:'КубаньКачество',pr:'6 933 ₽',s:['Активна',C.gr]},
-{pl:'г. Домодедово, ФудСити',sup:'ФрешФрут',reg:'Московская обл.',sk:'—',pr:'8 990 ₽',s:['Ожидает',C.or]},
-].map(x=>`<div class="rw" style="grid-template-columns:1fr 140px 160px 130px 130px"><div><div class="cl" style="font-weight:600">${x.pl}</div><div class="cs">${x.sup}</div></div><div class="cl cm">${x.reg}</div><div class="cl">${x.sk}</div><div class="cl">${x.pr}</div><div>${st(x.s[0],x.s[1])}</div></div>`).join('')}
+{pl:'г. Обнинск, Промышленная 15',sup:'ООО «АгроФрэш»',reg:'Калужская',sk:'МосКонтроль',d:'15.05.2026',s:['Активна',C.gr],old:''},
+{pl:'г. Краснодар, Западная 8',sup:'ООО «ЮгАгро»',reg:'Краснодарский',sk:'КубаньКачество',d:'15.05.2026',s:['Активна',C.gr],old:''},
+{pl:'п. Мичуринский, Советское ш.',sup:'Белая Дача',reg:'Новосибирская',sk:'СибКонтроль',d:'15.05.2026',s:['Активна',C.gr],old:''},
+{pl:'г. Волгоград, Трудовая Слободка',sup:'ООО «Агрохаб»',reg:'Волгоградская',sk:'ЮгИнспект',d:'01.08.2026',s:['Переназначена',C.or],old:'ВолгаСюрвей'},
+].map(x=>`<div class="rw" style="grid-template-columns:1fr 130px 160px 130px 130px">
+<div><div class="cl" style="font-weight:600">${x.pl}</div><div class="cs">${x.sup}</div></div>
+<div class="cl cm">${x.reg}</div>
+<div>${x.old?`<span class="strike">${x.old}</span> → `:''}${x.sk==='—'?`<span style="color:var(--rd)">—</span>`:`<span class="cl">${x.sk}</span>`}</div>
+<div class="cl cm">${x.d}</div>
+<div>${st(x.s[0],x.s[1])}</div>
+</div>`).join('')}
 </div>`,
 
-'dept:plat':()=>`
-<div class="ph"><h2 class="t">Площадки и СК</h2></div>
-${flt(['СК','Регион'])}
-${[
-{sk:'МосКонтроль',items:[{pl:'г. Обнинск, Промышленная 15',sup:'АгроФрэш',since:'15.05.2026',pr:'7 500 ₽',ord:32},{pl:'г. Тула, Заводская 7',sup:'ЦентрОвощ',since:'15.05.2026',pr:'7 500 ₽',ord:18}]},
-{sk:'КубаньКачество',items:[{pl:'г. Краснодар, Западная 8',sup:'ЮгАгро',since:'15.05.2026',pr:'6 933 ₽',ord:24}]},
-].map(g=>`<div class="cd" style="margin-bottom:16px;overflow:hidden">
-<div class="gh"><div><div class="gt">${g.sk}</div><div class="gs2">${g.items.length} площадок</div></div></div>
-${g.items.map(x=>`<div class="rw" style="grid-template-columns:1fr 100px 110px 80px 140px;padding:0 22px;min-height:56px">
-<div style="padding:12px 0"><div class="cl" style="font-weight:600">${x.pl}</div><div class="cs">${x.sup}</div></div>
-<div class="cl" style="padding:12px 0">${x.pr}</div><div class="cl cm" style="padding:12px 0">${x.since}</div>
-<div class="cl" style="padding:12px 0">${x.ord}</div><div style="padding:12px 0"><button class="b bs bd">Переназначить</button></div>
-</div>`).join('')}
-</div>`).join('')}`,
-
+// ═══ DEPT: ЗАКАЗЫ ═══
 'dept:orders':()=>`
 <div class="ph"><h2 class="t">Заказы на осмотр</h2><button class="b bp">Экспорт акта для печати</button></div>
-<div class="su">Заказы подтягиваются автоматически и распределяются по назначенным СК</div>
-${flt(['СК','Статус','Период'])}
+${flt(['СК','Статус','Дата','Претензия'])}
 ${[
 {sk:'МосКонтроль',pl:'г. Обнинск, Промышленная 15',o:[
-{id:'ОС-1201',sup:'АгроФрэш',d:'11.08.2026',s:['Осмотрен',C.gr]},{id:'ОС-1202',sup:'АгроФрэш',d:'13.08.2026',s:['Активный',C.or]},{id:'ОС-1208',sup:'АгроФрэш',d:'18.08.2026',s:['Предстоит',C.gs]},
+{id:'ОС-1201',sup:'АгроФрэш',d:'10.08.2026',s:['Осмотрен',C.gr],claim:''},
+{id:'ОС-1202',sup:'АгроФрэш',d:'10.08.2026',s:['Осмотрен',C.gr],claim:'Снятие с РЦ'},
+{id:'ОС-1208',sup:'АгроФрэш',d:'11.08.2026',s:['Активный',C.or],claim:''},
 ]},
 {sk:'КубаньКачество',pl:'г. Краснодар, Западная 8',o:[
-{id:'ОС-1203',sup:'ЮгАгро',d:'11.08.2026',s:['Осмотрен',C.gr]},{id:'ОС-1204',sup:'ЮгАгро',d:'14.08.2026',s:['Активный',C.or]},
+{id:'ОС-1203',sup:'ЮгАгро',d:'10.08.2026',s:['Осмотрен',C.gr],claim:''},
+{id:'ОС-1204',sup:'ЮгАгро',d:'10.08.2026',s:['Не осмотрен',C.rd],claim:'Не выход'},
 ]},
 ].map(g=>{const dn=g.o.filter(o=>o.s[0]==='Осмотрен').length;return `<div class="cd" style="margin-bottom:16px;overflow:hidden">
 <div class="gh"><div><div class="gt">${g.sk}</div><div class="gs2">${g.pl}</div></div><span class="tg">${dn}/${g.o.length} осмотрено</span></div>
-${g.o.map(o=>`<div class="rw" style="grid-template-columns:110px 1fr 120px 130px;padding:0 22px;min-height:52px"><div class="ci" style="padding:12px 0">${o.id}</div><div class="cl" style="padding:12px 0">${o.sup}</div><div class="cl cm" style="padding:12px 0">${o.d}</div><div style="padding:12px 0">${st(o.s[0],o.s[1])}</div></div>`).join('')}
+<div class="hd" style="grid-template-columns:100px 1fr 110px 130px 140px;padding:10px 22px"><div>Заказ</div><div>Поставщик</div><div>Дата</div><div>Статус</div><div>Претензия</div></div>
+${g.o.map(o=>`<div class="rw" style="grid-template-columns:100px 1fr 110px 130px 140px;padding:0 22px;min-height:50px">
+<div class="ci" style="padding:10px 0">${o.id}</div><div class="cl" style="padding:10px 0">${o.sup}</div><div class="cl cm" style="padding:10px 0">${o.d}</div>
+<div style="padding:10px 0">${st(o.s[0],o.s[1])}</div>
+<div style="padding:10px 0">${o.claim?`<span class="tg" style="color:var(--rd);font-size:11px;background:#2a1a1a">${o.claim}</span>`:`<div class="claim">—&nbsp;<span style="font-size:9px">▼</span></div>`}</div>
+</div>`).join('')}
 </div>`;}).join('')}`,
 
+// ═══ DEPT: ОТЧЁТНОСТЬ (no prices!) ═══
 'dept:reports':()=>`
 <div class="ph"><h2 class="t">Отчётность</h2><div class="tabs"><button class="tab">Неделя</button><button class="tab a">Месяц</button></div></div>
-<div class="sts">${[{l:'Всего осмотров',v:'98'},{l:'Кол-во смен',v:'104'},{l:'Сумма без НДС',v:'812 470 ₽'},{l:'Сумма с НДС',v:'974 964 ₽'}].map(s=>`<div class="sta"><div class="sl">${s.l}</div><div class="sv">${s.v}</div></div>`).join('')}</div>
-<div class="cd" style="margin-bottom:20px;overflow:hidden">
-<div class="gh"><div class="gt">Реестр осмотров (спецификация)</div><button class="b bs">Экспорт XLSX</button></div>
-<div style="overflow-x:auto">
-<div class="hd" style="grid-template-columns:90px 100px 130px 1fr 130px 100px 80px 100px 100px;min-width:1050px"><div>Дата</div><div>СК</div><div>Поставщик</div><div>Адрес объекта</div><div>Товар</div><div>№ заказа</div><div>Смен</div><div>Цена</div><div>Сумма</div></div>
-${[
-{d:'11.08',sk:'МосКонтр.',sup:'АгроФрэш',a:'Обнинск, Пром. 15',tov:'Банан 1шт',ord:'7674597607',sm:'1',pr:'7 500',sum:'7 500'},
-{d:'11.08',sk:'КубаньК.',sup:'ЮгАгро',a:'Краснодар, Зап. 8',tov:'Томат черри',ord:'7671985882',sm:'1',pr:'6 933',sum:'6 933'},
-{d:'13.08',sk:'МосКонтр.',sup:'АгроФрэш',a:'Обнинск, Пром. 15',tov:'Бананы БИО',ord:'7671989726',sm:'1',pr:'7 500',sum:'7 500'},
-].map(x=>`<div class="rw" style="grid-template-columns:90px 100px 130px 1fr 130px 100px 80px 100px 100px;padding:0 20px;min-height:48px;min-width:1050px">${[x.d,x.sk,x.sup,x.a,x.tov,x.ord,x.sm,x.pr,x.sum].map((v,i)=>`<div class="cl${i===3?' cm':''}" style="padding:10px 0;font-size:13px${i===8?';font-weight:600':''}">${v}</div>`).join('')}</div>`).join('')}
-</div></div>
-<div class="g2" style="gap:16px">
-<div class="cd cp"><div class="ctt">Оплата по СК</div>
-${[{sk:'МосКонтроль',sh:32,s:'240 000'},{sk:'КубаньКачество',sh:24,s:'166 392'},{sk:'СибКонтроль',sh:21,s:'206 430'}].map(x=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--div)"><div><div class="cl" style="font-weight:600">${x.sk}</div><div class="cs">${x.sh} смен</div></div><div class="cl" style="font-weight:600">${x.s} ₽</div></div>`).join('')}
-</div>
-<div class="cd cp"><div class="ctt">Выполнение осмотров</div>
-${[{n:'МосКонтроль',d:28,t:32,p:88},{n:'КубаньКачество',d:22,t:24,p:92},{n:'СибКонтроль',d:14,t:18,p:78}].map(s=>{const c=s.p>=90?C.gr:s.p>=80?C.or:C.rd;return `<div class="pr"><div class="pt2"><span class="pn2">${s.n}</span><span class="pv2">${s.d}/${s.t} (${s.p}%)</span></div><div class="pb"><div class="pf" style="width:${s.p}%;background:${c}"></div></div></div>`;}).join('')}
-</div></div>`,
+<div class="sts">${[{l:'Всего осмотров',v:'98'},{l:'Кол-во смен',v:'104'},{l:'Претензий',v:'7'},{l:'Не выходов',v:'2'}].map(s=>`<div class="sta"><div class="sl">${s.l}</div><div class="sv">${s.v}</div></div>`).join('')}</div>
 
-// ═══ SK ═══
+<div class="g2" style="gap:16px;margin-bottom:20px">
+<div class="cd cp"><div class="ctt">Выполнение осмотров по СК</div>
+${[{n:'МосКонтроль',d:28,t:32,p:88},{n:'КубаньКачество',d:22,t:24,p:92},{n:'СибКонтроль',d:14,t:18,p:78},{n:'УралКачество',d:15,t:15,p:100}].map(s=>{
+const c=s.p>=90?C.gr:s.p>=80?C.or:C.rd;
+return `<div class="pr"><div class="pt2"><span class="pn2">${s.n}</span><span class="pv2">${s.d}/${s.t} (${s.p}%)</span></div><div class="pb"><div class="pf" style="width:${s.p}%;background:${c}"></div></div></div>`;}).join('')}
+</div>
+<div class="cd cp"><div class="ctt">Претензии по СК</div>
+${[
+{sk:'МосКонтроль',total:1,types:'Снятие с РЦ — 1'},
+{sk:'КубаньКачество',total:3,types:'Не выход — 1, Неполнота данных — 2'},
+{sk:'СибКонтроль',total:2,types:'Снятие с РЦ — 2'},
+{sk:'УралКачество',total:1,types:'Неполнота данных — 1'},
+].map(x=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--div)">
+<div><div class="cl" style="font-weight:600">${x.sk}</div><div class="cs">${x.types}</div></div>
+<div style="font-size:20px;font-weight:600;color:${x.total>=3?'var(--rd)':'var(--wh)'}">${x.total}</div>
+</div>`).join('')}
+</div>
+</div>
+
+<div class="cd" style="overflow:hidden">
+<div class="gh"><div class="gt">Реестр осмотров</div><button class="b bs">Экспорт XLSX</button></div>
+<div style="overflow-x:auto">
+<div class="hd" style="grid-template-columns:90px 120px 140px 1fr 120px 110px 100px;min-width:900px"><div>Дата</div><div>СК</div><div>Поставщик</div><div>Адрес объекта</div><div>Товар</div><div>Кол-во смен</div><div>Претензия</div></div>
+${[
+{d:'10.08',sk:'МосКонтроль',sup:'АгроФрэш',a:'Обнинск, Пром. 15',tov:'Банан 1шт',sm:'1',cl:''},
+{d:'10.08',sk:'МосКонтроль',sup:'АгроФрэш',a:'Обнинск, Пром. 15',tov:'Бананы БИО',sm:'1',cl:'Снятие с РЦ'},
+{d:'10.08',sk:'КубаньКач.',sup:'ЮгАгро',a:'Краснодар, Зап. 8',tov:'Томат черри',sm:'1',cl:''},
+{d:'10.08',sk:'КубаньКач.',sup:'ЮгАгро',a:'Краснодар, Зап. 8',tov:'Огурцы',sm:'0',cl:'Не выход'},
+].map(x=>`<div class="rw" style="grid-template-columns:90px 120px 140px 1fr 120px 110px 100px;padding:0 20px;min-height:48px;min-width:900px">
+<div class="cl" style="padding:10px 0">${x.d}</div><div class="cl" style="padding:10px 0">${x.sk}</div><div class="cl" style="padding:10px 0">${x.sup}</div>
+<div class="cl cm" style="padding:10px 0;font-size:13px">${x.a}</div><div class="cl" style="padding:10px 0">${x.tov}</div>
+<div class="cl" style="padding:10px 0">${x.sm}</div>
+<div style="padding:10px 0">${x.cl?`<span style="font-size:12px;color:var(--rd)">${x.cl}</span>`:''}</div>
+</div>`).join('')}
+</div>
+</div>`,
+
+// ═══ SK: ВХОДЯЩИЕ ═══
 'sk:inbox':()=>`
 <div class="ph"><h2 class="t">Входящие заявки</h2></div>
 ${[
-{pl:'г. Домодедово, территория ФудСити',sup:'ООО «ФрешФрут»',reg:'Московская обл.',pr:'8 990 ₽ / смена',date:'09.08.2026',desc:'Томат, огурец, перец. Объём 10–15 паллет/нед, отгрузка 3–4 раза в неделю. Площадка 800 м².',timer:'18ч 24мин'},
-{pl:'г. Астрахань, ул. Полевая, 11',sup:'ИП Мамедов Р.А.',reg:'Астраханская обл.',pr:'6 933 ₽ / смена',date:'08.08.2026',timer:'4ч 12мин',desc:'Арбузы, дыни. Сезонный объект, ежедневная отгрузка, 20–30 паллет/день.'},
+{pl:'г. Домодедово, ФудСити',sup:'ООО «ФрешФрут»',reg:'Московская обл.',date:'09.08.2026',desc:'Томат, огурец, перец. 10–15 паллет/нед, 3–4 раза в неделю. Площадка 800 м². Выход с 20.08.2026.',timer:'18ч 24мин'},
+{pl:'г. Астрахань, ул. Полевая, 11',sup:'ИП Мамедов Р.А.',reg:'Астраханская обл.',date:'08.08.2026',desc:'Арбузы, дыни. Сезонный объект, ежедневная отгрузка, 20–30 паллет/день.',timer:'4ч 12мин'},
 ].map(x=>`<div class="tc">
-<div class="tt"><div><div style="display:flex;gap:10px;align-items:center;margin-bottom:4px"><span class="tn">${x.pl}</span><span class="timer">⏱ ${x.timer}</span></div><div class="tm">${x.sup} · ${x.reg} · Цена по договору: ${x.pr} · от ${x.date}</div></div></div>
+<div class="tt"><div><div style="display:flex;gap:10px;align-items:center;margin-bottom:4px"><span class="tn">${x.pl}</span><span class="timer">⏱ ${x.timer}</span></div><div class="tm">${x.sup} · ${x.reg} · от ${x.date}</div></div></div>
 <div style="padding:16px 22px;font-size:14px;color:var(--st);line-height:1.6">${x.desc}</div>
 <div style="padding:14px 22px;border-top:1px solid var(--div);display:flex;gap:8px;justify-content:flex-end"><button class="b bs bd">Отклонить</button><button class="b bp bs">Принять площадку</button></div>
-</div>`).join('')}`,
+</div>`).join('')}
 
+<div class="cd" style="margin-top:16px;overflow:hidden">
+<div class="gh"><div class="gt">Архив</div></div>
+<div class="rw" style="grid-template-columns:1fr 120px 130px;padding:0 22px;min-height:56px">
+<div style="padding:12px 0"><div class="cl" style="font-weight:600">г. Краснодар, Западная 8</div><div class="cs">ООО «ЮгАгро»</div></div>
+<div class="cl cm" style="padding:12px 0">12.05.2026</div>
+<div style="padding:12px 0">${st('Принята',C.gr)}</div>
+</div></div>`,
+
+// ═══ SK: ПЛОЩАДКИ ═══
 'sk:platforms':()=>`
 <div class="ph"><h2 class="t">Назначенные площадки</h2></div>
 <div class="cd" style="overflow:hidden">
-<div class="gh" style="display:block"><div class="gt">г. Краснодар, ул. Западная, 8</div><div class="gs2">ООО «ЮгАгро» · 6 933 ₽ / смена · С 15.05.2026</div></div>
-${[{id:'ОС-1203',d:'11.08',s:['Осмотрен',C.gr]},{id:'ОС-1204',d:'14.08',s:['Активный',C.or]},{id:'ОС-1210',d:'18.08',s:['Предстоит',C.gs]}].map(o=>
+<div class="gh" style="display:block"><div class="gt">г. Краснодар, Западная 8</div><div class="gs2">ООО «ЮгАгро» · С 15.05.2026</div></div>
+<div class="hd" style="grid-template-columns:110px 120px 1fr;padding:12px 22px"><div>Заказ</div><div>Дата</div><div>Статус</div></div>
+${[{id:'ОС-1203',d:'10.08',s:['Осмотрен',C.gr]},{id:'ОС-1204',d:'10.08',s:['Не осмотрен',C.rd]},{id:'ОС-1210',d:'11.08',s:['Предстоит',C.gs]}].map(o=>
 `<div class="rw" style="grid-template-columns:110px 120px 1fr;padding:0 22px;min-height:48px"><div class="ci" style="padding:12px 0">${o.id}</div><div class="cl cm" style="padding:12px 0">${o.d}</div><div style="padding:12px 0">${st(o.s[0],o.s[1])}</div></div>`).join('')}
 </div>`,
 
-// ═══ SURVEYOR ═══
+// ═══ SURVEYOR: ЗАКАЗЫ ═══
 'surveyor:orders':()=>`
 <div class="ph"><h2 class="t">Мои заказы на осмотр</h2></div>
 ${flt(['Статус','Дата'])}
 ${[
-{id:'ОС-1204',pl:'г. Краснодар, ул. Западная, 8',sup:'ООО «ЮгАгро»',d:'14.08.2026',s:['Заполнить акт',C.or],
-orders:['7671985882','7671989726','7671989762'],
-positions:['Томат черри (PLU 3652100)','Томат круглый (PLU 3652200)','Огурцы короткие (PLU 3651200)']},
-{id:'ОС-1210',pl:'г. Краснодар, ул. Западная, 8',sup:'ООО «ЮгАгро»',d:'18.08.2026',s:['Предстоит',C.gs],
-orders:['7674089919'],positions:['Перец болгарский (PLU 3660450)']},
+{id:'ОС-1204',pl:'г. Краснодар, Западная 8',sup:'ООО «ЮгАгро»',d:'10.08.2026',s:['Заполнить акт',C.or],
+orders:['7671985882','7671989726','7671989762'],positions:['Томат черри (PLU 3652100)','Томат круглый (PLU 3652200)','Огурцы короткие (PLU 3651200)'],claim:''},
+{id:'ОС-1210',pl:'г. Краснодар, Западная 8',sup:'ООО «ЮгАгро»',d:'11.08.2026',s:['Предстоит',C.gs],
+orders:['7674089919'],positions:['Перец болгарский (PLU 3660450)'],claim:''},
+{id:'ОС-1201',pl:'г. Обнинск, Промышленная 15',sup:'ООО «АгроФрэш»',d:'10.08.2026',s:['Осмотрен',C.gr],
+orders:['7674597607'],positions:['Банан 1шт (PLU 3652283)'],claim:'Снятие с РЦ'},
 ].map(x=>`<div class="tc">
-<div class="tt">
-<div style="flex:1"><div style="display:flex;gap:10px;align-items:center;margin-bottom:4px"><span class="tn">${x.id}</span>${st(x.s[0],x.s[1])}</div>
+<div class="tt"><div style="flex:1"><div style="display:flex;gap:10px;align-items:center;margin-bottom:4px"><span class="tn">${x.id}</span>${st(x.s[0],x.s[1])}${x.claim?`<span class="tg" style="color:var(--rd);font-size:11px;background:#2a1a1a">${x.claim}</span>`:''}</div>
 <div class="tm">${x.pl} · ${x.sup} · ${x.d}</div>
 <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${x.orders.map(o=>`<span class="tg" style="font-size:11px">№ ${o}</span>`).join('')}</div>
 </div>
-${x.s[0]==='Заполнить акт'?`<button class="b bp bs" onclick="go('surveyor','act')">Открыть акт</button>`:''}
+${x.s[0]==='Заполнить акт'?`<button class="b bp bs" onclick="go('surveyor','act')">Открыть акт</button>`:x.s[0]==='Осмотрен'?'<button class="b bs">Просмотр</button>':''}
 </div>
 <div style="padding:12px 22px;border-top:1px solid var(--div)">
-<div style="font-size:12px;color:var(--th);margin-bottom:8px">Позиции к осмотру:</div>
-${x.positions.map(p=>`<div style="font-size:13px;color:var(--tx);padding:4px 0">· ${p}</div>`).join('')}
-</div>
-</div>`).join('')}`,
+<div style="font-size:12px;color:var(--th);margin-bottom:6px">Позиции к осмотру:</div>
+${x.positions.map(p=>`<div style="font-size:13px;color:var(--tx);padding:3px 0">· ${p}</div>`).join('')}
+</div></div>`).join('')}`,
 
+// ═══ SURVEYOR: АКТ ═══
 'surveyor:act':()=>`
 <div class="ph"><h2 class="t">Акт осмотра · ОС-1204</h2><span class="tg" style="color:var(--or)">Черновик</span></div>
 <div style="max-width:920px">
 <div class="cd cp" style="margin-bottom:20px">
 <div class="ctt">Общие сведения</div>
 <div class="g2">
-${fi('Номер заказа','','ОС-1204')}${fi('Дата осмотра','ДД.ММ.ГГГГ')}
+${fi('Номер распределения','','ОС-1204')}${fi('Дата осмотра','ДД.ММ.ГГГГ')}
 ${fi('Поставщик','','ООО «ЮгАгро»')}${fi('Площадка','','г. Краснодар, ул. Западная, 8')}
 ${fi('ФИО сюрвейера','Введите ФИО')}${fi('Время осмотра (начало – конец)','09:00 – 12:00')}
+${fi('Номер ТС','Гос. номер транспортного средства')}${fi('Номера заказов ТОРГ','','7671985882, 7671989726, 7671989762')}
 </div>
-${fi('Номера заказов','','7671985882, 7671989726, 7671989762')}
 </div>
 <div class="cd cp" style="margin-bottom:20px">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px"><div class="ctt" style="margin:0">Позиции осмотра</div><button class="b bs">+ Добавить позицию</button></div>
@@ -335,13 +259,15 @@ ${[{n:'Томат черри',plu:'3652100'},{n:'Томат круглый',plu:
 <div class="po">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><span style="font-size:15px;font-weight:600;color:var(--wh)">Позиция ${i+1}</span><span style="font-size:13px;color:var(--rd);cursor:pointer">Удалить</span></div>
 <div class="g3">${fi('Наименование','',p.n)}${fi('PLU','',p.plu)}${fi('Количество (шт / кг)','')}</div>
-<div class="g2">${fi('% отхода','')}${fi('Примечание к отходу','')}</div>
-<div class="g2">${fi('% нестандарта','')}${fi('Примечание к нестандарту','')}</div>
-<div class="g2">${fi('% некалибра','')}${fi('Примечание к некалибру','')}</div>
-${fi('Примечание','','',true)}
-<div style="margin-top:4px"><div style="font-size:12px;color:var(--th);margin-bottom:8px">Фото по позиции</div>
-${dzSmall()}
+<a class="passport-link">Паспорт качества по PLU ${p.plu} →</a>
+<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--div)">
+<div class="g3" style="gap:12px">
+<div>${fi('% отхода','')}${fi('Примечание к отходу','')}${photoParam('отход')}</div>
+<div>${fi('% нестандарта','')}${fi('Примечание к нестандарту','')}${photoParam('нестандарт')}</div>
+<div>${fi('% некалибра','')}${fi('Примечание к некалибру','')}${photoParam('некалибр')}</div>
 </div>
+</div>
+${fi('Примечание по позиции','','',true)}
 </div>`).join('')}
 </div>
 <div class="fa" style="justify-content:space-between"><button class="b">Сохранить черновик</button><button class="b bp">Отправить акт</button></div>
